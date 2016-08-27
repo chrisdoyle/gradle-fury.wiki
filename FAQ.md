@@ -1,0 +1,21 @@
+## I'm getting `buildToolsVersion is not specified` and i have it defined in gradle.properties
+
+````
+A problem occurred configuring project ':GoogleWrapperSample'.
+> Failed to notify project evaluation listener.
+   > A problem occurred configuring project ':osmdroid-android'.
+      > Failed to notify project evaluation listener.
+         > buildToolsVersion is not specified.
+         > Cannot add task ':osmdroid-android:install' as a task with that name already exists.
+   > Cannot add task ':GoogleWrapperSample:install' as a task with that name already exists.
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.
+````
+
+Solution:
+Make sure the following is on all android projects:
+`apply from: "${rootDir}/gradle/**android-support**.gradle"`
+And the root build.gradle has the following:
+`apply from: "${rootDir}/gradle/**maven-support**.gradle"`
+It's easy to get in copy and paste frenzy over this.
