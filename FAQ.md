@@ -1,4 +1,4 @@
-## I'm getting `buildToolsVersion is not specified` and i have it defined in gradle.properties
+## I'm getting `buildToolsVersion is not specified` and i have it defined in `gradle.properties`
 
 ````
 A problem occurred configuring project ':GoogleWrapperSample'.
@@ -23,3 +23,10 @@ And the root build.gradle has the following:
 `apply from: "${rootDir}/gradle/maven-support.gradle"`
 
 It's easy to get in copy and paste frenzy over this.
+
+
+## Where did the cool ascii art come from?
+
+The fist was added from http://ascii.co.uk/art/fist
+
+The text was added from http://www.ascii-art-generator.org/
