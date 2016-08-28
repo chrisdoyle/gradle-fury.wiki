@@ -32,3 +32,11 @@ The fist was added from http://ascii.co.uk/art/fist
 Or maybe it was here: http://www.ascii-art.de/ascii/def/fist.txt
 
 The text was added from http://www.ascii-art-generator.org/
+
+## Why did you write a custom 'sign'er?
+
+In short, gradle will only sign the outputs of the project. We couldn't find a way to also sign the pom, and javadocs, and sources. All of these are requirements for maven central. 
+
+## Do you all really hate gradle?
+
+It's not that we hate it, it's that we _have_ to use. There's no real choice for android projects. Maven is faster and easier for pretty much everything.
