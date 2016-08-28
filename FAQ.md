@@ -29,4 +29,6 @@ It's easy to get in copy and paste frenzy over this.
 
 The fist was added from http://ascii.co.uk/art/fist
 
+Or maybe it was here: http://www.ascii-art.de/ascii/def/fist.txt
+
 The text was added from http://www.ascii-art-generator.org/
