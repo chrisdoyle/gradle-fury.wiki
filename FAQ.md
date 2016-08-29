@@ -39,4 +39,4 @@ In short, gradle will only sign the outputs of the project. We couldn't find a w
 
 ## Do you all really hate gradle?
 
-It's not that we hate it, it's that we _have_ to use. There's no real choice for android projects. Maven is faster and easier for pretty much everything.
+It's not that we hate it, it's that we _have_ to use. There's no real choice for android projects. Maven is faster and easier for pretty much everything, except android (the easy part). 
