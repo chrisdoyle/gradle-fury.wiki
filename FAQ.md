@@ -14,11 +14,11 @@ Run with --stacktrace option to get the stack trace. Run with --info or --debug 
 ````
 
 Solution:
-Make sure the following is on all android projects:
+Make sure the following is on all **android** projects:
 
 `apply from: "${rootDir}/gradle/android-support.gradle"`
 
-And the root build.gradle has the following:
+And the **root** build.gradle has the following:
 
 `apply from: "${rootDir}/gradle/maven-support.gradle"`
 
