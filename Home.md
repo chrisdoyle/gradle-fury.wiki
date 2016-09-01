@@ -2,7 +2,10 @@ Welcome to the gradle-fury wiki!
 
 ## Why would you want to use Gradle Fury?
 
+* If you're angry at gradle
 * Pretty POM files
+* Accurate POM files
+  * Proper name, description, licenses, developers, year inception, packaging, dependencies, and test dependencies. (All of these things gradle either does wrong or doesn't do at all)
 * Easy artifact publishing
 * Publishing of Android artifacts with variants (arm, x86, etc) to
   * Maven Local
