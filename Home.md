@@ -17,3 +17,5 @@ Welcome to the gradle-fury wiki!
   * versions and version codes
   * android plugins
   * and more!
+* Password encryption support - no more clear text passwords!
+* Ability to skip a specific modules publication to nexus
