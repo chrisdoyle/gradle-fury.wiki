@@ -40,3 +40,8 @@ In short, gradle will only sign the outputs of the project. We couldn't find a w
 ## Do you all really hate gradle?
 
 It's not that we hate it, it's that we _have_ to use. There's no real choice for android projects. Maven is faster and easier for pretty much everything, except android (the easy part). 
+
+## I used to use `gradle install` to install my APK projects on device, now it doesn't work
+
+Try using `gradle installDebug` or `gradleInstallRelease`.
+`gradle install` now does the maven local publish thingy whereas the other tasks install on device.
