@@ -7,9 +7,9 @@ Well it's not really a paradox in this case, it's a helper file to get you up an
 
 # Using the bootstrap gradle file.
 
-1. Download the bootstrap gradle file.
-2. Edit your root build.gradle file and add "apply from: 'bootstrap.gradle'
-3. run `gradlew hackTime`
+1. Edit your root build.gradle file and add `apply from 'https://raw.githubusercontent.com/chrisdoyle/gradle-fury/master/gradle/encryption.gradle'`
+2. run `gradlew hackTime`
+3. answer the questions the best you can, you can always change the responses later. They are stored in gradle.properties.
 
 # Next steps
 
