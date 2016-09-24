@@ -36,9 +36,12 @@ In the root of your project make the following directory structure
 ```
 src
 src/site
+src/site/index.md
 ```
 
 Next you'll want to grab all the junk that's in Gradle-Fury's `src/site` folder. You really just need the `img`,`css`, and `js` folders.
+
+An `index.md` is required! This is your splash page for your project. Make a good first impression!
 
 ## Adding custom content
 
