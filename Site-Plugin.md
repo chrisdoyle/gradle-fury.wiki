@@ -8,7 +8,7 @@ So I took a stab at it and borrowed from some of the half working projects and h
 
 # Design
 
-The Site Plugin (and sorry for stealing, I mean borrowing, err.. leveraging the name) uses a basic template file to produce the majority of the content. The template is then populated by a number of environment variables, the gradle.property file, the dynamic menu generation, and finally, the content.
+The Site Plugin (and sorry for stealing, I mean borrowing, err.. leveraging the name) uses a basic template file to produce the majority of the content. The template is then populated by a number of environment variables, the gradle.properties file, the dynamic menu generation, and finally, the content.
 
 The content comes from internally generated content that is generally useful to developers (all the good old Project Information stuff that Maven's plugin does), and from the stuff you provide in the form of Markdown or Asciidoc. 
 
@@ -60,4 +60,11 @@ Well, you have direct access to modify the template. Do whatever you want!
 # What's missing?
 
 Breadcrumbs
-Highlighting where you are on the menu
+
+# What libraries are we using?
+
+ - jQuery - https://jquery.com/
+ - Twitter's Bootstrap - http://getbootstrap.com/2.3.2/
+ - Bootstrap Sortable - https://github.com/drvic10k/bootstrap-sortable
+ - Apache Fluido - original site
+ - Based on Paul Speed @ filament https://sourceforge.net/p/filament/code/HEAD/tree/trunk/site/build.gradle
