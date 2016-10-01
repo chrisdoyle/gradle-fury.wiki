@@ -59,7 +59,9 @@ Well, you have direct access to modify the template. Do whatever you want!
 
 # What's missing?
 
-Breadcrumbs
+ - Breadcrumbs
+ - Per module site configurations (right now, it's just a composite for the whole project)
+ - No deployment tasks
 
 # What libraries are we using?
 
