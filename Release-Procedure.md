@@ -9,7 +9,7 @@
   - it/MavenConsumers/MavenAPK/pom.xml
   - ci/configureIt.sh
 5. `gradlew clean`
-6. `gradlew install -Pprofile=ci
+6. `gradlew install -Pprofile=ci`
 7. `gradlew cC`
 8. `gradlew site`
 9. Commit all the changes
