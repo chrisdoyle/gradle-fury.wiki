@@ -31,7 +31,9 @@ Regarding the dump part, gradle as 0 governance on build reports. As such, I had
 
 # Using the Site Plugin
 
-In the root of your project make the following directory structure
+Note: as of 1.0.14 this isn't necessary. The site plugin will auto download what you need. But if you're disconnected from the internet on the first run, it won't work.
+
+1 .In the root of your project make the following directory structure
 
 ```
 src
@@ -39,9 +41,12 @@ src/site
 src/site/index.md
 ```
 
-Next you'll want to grab all the junk that's in Gradle-Fury's `src/site` folder. You really just need the `img`,`css`, and `js` folders.
 
-An `index.md` is required! This is your splash page for your project. Make a good first impression!
+2 .Next you'll want to grab all the junk that's in Gradle-Fury's `src/site` folder. You really just need the `img`,`css`, and `js` folders.
+
+3. Make a `index.md`
+
+It is required! This is your splash page for your project. Make a good first impression!
 
 ## Adding custom content
 
