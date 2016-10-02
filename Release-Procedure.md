@@ -8,6 +8,7 @@
   - it/GradleConsumers/gradle.properties
   - it/MavenConsumers/MavenAPK/pom.xml
   - ci/configureIt.sh
+  - gradle/maven-support.gradle
 5. `gradlew clean`
 6. `gradlew install -Pprofile=ci`
 7. `gradlew cC`
