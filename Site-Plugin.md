@@ -24,7 +24,7 @@ The content comes from internally generated content that is generally useful to 
 
 # Using the Site Plugin
 
-Note: as of 1.0.14 this isn't necessary. The site plugin will auto download what you need. But if you're disconnected from the internet on the first run, it won't work.
+Note: as of 1.0.14 this isn't necessary. The site plugin will auto download what you need. But if you're disconnected from the internet on the first run, it will probably fail. In which case, you should follow this procedure or clone gradle fury and host it in your environment.
 
 1 .In the root of your project make the following directory structure
 
