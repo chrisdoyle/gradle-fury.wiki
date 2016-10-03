@@ -6,6 +6,16 @@ Yeah I do too, and I miss it. Gradle really doesn't provide anything like this. 
 
 So I took a stab at it and borrowed from some of the half working projects and heavily from maven, bootstrap, the work of others, bookies, loan sharks, thieves and the Elders of Canterbury, simplifying things where ever possible. 
 
+Well it's not exactly the Maven Site Plugin, but it's our version of it. It's pretty darn close.
+It uses theming inspired by [Apache Fluido](http://maven.apache.org/skins/maven-fluido-skin/) and is loosely based on the work Paul Speed-2 @ filament did over [here](https://sourceforge.net/p/filament/code/HEAD/tree/trunk/site/build.gradle).
+
+Instead of the APT based sites, we opted for a simpler solution, a singular page template 
+which is then merged with generated content and your content using Markdown and the
+[Common Mark](https://github.com/atlassian/commonmark-java) renderer. We also
+looked at [Pegdown](https://github.com/sirthias/pegdown) but ran into performance issues.
+[Asciidoc](https://github.com/asciidoctor/asciidoctorj)/docbook
+ 
+
 # Design
 
 The Site Plugin (and sorry for stealing, I mean borrowing, err.. leveraging the name) uses a basic template file to produce the majority of the content. The template is then populated by a number of environment variables, the gradle.properties file, the dynamic menu generation, and finally, the content.
@@ -48,11 +58,25 @@ src/site/index.md
 
 It is required! This is your splash page for your project. Make a good first impression!
 
+4. In your root `build.gradle` adding the following
+
+`apply from 'https://raw.githubusercontent.com/chrisdoyle/gradle-fury/master/gradle/site.gradle'`
+
+5. Build your project normally. We suggest running all possible tasks that generate reports, such as `connectedCheck` or if you are you using the [Quality Plugin](Quality-Plugin) just call `build`.
+
+6. Build the site with `gradlew site`. The output normally goes to `root/build/site`. The output location can be overridden by putting this in the root build.gradle file
+
+`ext.buildWebsiteDir = rootDir.absolutePath + "/docs/"`
+
 ## Adding custom content
 
-Simply place any custom HTML or PDF docs in the `src/site` and they will be included in the site build and linked in the left hand side nav menu.
+Simply place any custom HTML, Markdown, Asciidoc or PDF docs in the `src/site` and they will be included in the site build and linked in the left hand side nav menu.
 
 Gradle-Fury's site's plugin can also use Github styled Markdown and Asciidoc formatted docs. These docs are rendered down to HTML and injected into the same template as the rest of the site.
+
+Most Github flavored markdown tags are supported. You can also any files put in `src/site/` will
+be included in the site. Any html or pdf files in the root `src/site/` will be auto-linked on the left hand site
+navigation menu. We also have some magic to resolve relative links from markdown to markdown pages, but only if the article link doesn't have any spaces in it.
 
 ## Changing the site logo
 
@@ -67,6 +91,7 @@ Well, you have direct access to modify the template. Do whatever you want!
  - Breadcrumbs
  - Per module site configurations (right now, it's just a composite for the whole project)
  - No deployment tasks
+ - Many of the pages the Maven Site Plugin generates can be reduced to just a link. For instance, the location of the source (do we really need an entire web page that only shows the link to the source code?). Same goes for CI, distro management and issue tracking.
 
 # What libraries are we using?
 
@@ -76,66 +101,26 @@ Well, you have direct access to modify the template. Do whatever you want!
  - Apache Fluido - original site
  - Based on Paul Speed @ filament https://sourceforge.net/p/filament/code/HEAD/tree/trunk/site/build.gradle
 
-## Maven Site Plugin
-
-Well it's not exactly the Maven Site Plugin, but it's our version of it. It's pretty darn close.
-It uses theming inspired by [Apache Fluido](http://maven.apache.org/skins/maven-fluido-skin/) and is loosely based
-on the work Paul Speed-2 @ filament did over [here](https://sourceforge.net/p/filament/code/HEAD/tree/trunk/site/build.gradle).
-
-Instead of the APT based sites, we opted for a simpler solution, a singular page template 
-which is then merged with generated content and your content using Markdown and the
-[Common Mark](https://github.com/atlassian/commonmark-java) renderer. We also
-looked at [Pegdown](https://github.com/sirthias/pegdown) but ran into performance issues.
-[Asciidoc](https://github.com/asciidoctor/asciidoctorj)/docbook
- 
-### Make the site
-
-Before making the site, you should run all your tests and any gradle tasks that generate reports.
-If they were't created first, they won't be included with site generation.
-
-Also before making, you need to make some directories and files.
-
-```bash
-mkdir src
-mkdir src/site/
-```
-
-Next, you'll want to grab all the files from gradle-fury's [src/site/](https://github.com/chrisdoyle/gradle-fury/tree/develop/src/site).
-Put those files in your `src/site/` folder.
-
-Next, create or edit `index.md`. This will be come your site's `index.html`, the first page people will look at it. 
 
 **Note:** if you're looking for gradle-fury's index.md page, you won't find it. Instead, we copy this readme.md to the right place 
 and rename it.
 
-Most Github flavored markdown tags are supported. You can also any files put in `src/site/` will
-be included in the site. Any html or pdf files in the root `src/site/` will be auto-linked on the left hand site
-navigation menu.
-
-We also took some liberties from the maven-site-plugin. Many of the pages it generates can be reduced to just a link.
-For instance, the location of the source (do we really need an entire web page that only shows the link to the source code?). 
-Same goes for CI, distro management and issue tracking.
+# How do we build the gradle-fury site?
 
 ```bash
-./gradlew install -Pprofile=javadoc,sources
+./gradlew install -Pprofile=ci
 # if needed, for distribution projects
-./gradlew distZip -Pprofile=javadoc,sources
+./gradlew distZip -Pprofile=ci
 # if needed, for on device android test and reports
 ./gradlew cC
-# if needed, for findbugs
-./gradlew check
-# if needed, for jacoco
-./gradlew jacocoTestReport
-
 # finally, generate the site
-./gradlew site
+./gradlew site -Pprofile=ci
 ```
 
 The output goes to `rootDir/build/site/`
 
-In the future, we may add some extra tasks for zipping up the site, deploying to an ftp or something else.
 
-### What is generated by the site plugin?
+# What is generated by the site plugin?
 
 Here's a quick list
 
@@ -147,3 +132,4 @@ Here's a quick list
  - Dependency report - for all the artifacts of your project, derived from the project itself
  - Project reports - for all artifacts of the project, any and all things from the build/reports folder is included and linked (see the quality plugin). Includes test reports, connectedCheck, Findbugs, PMD, etc
  - Converts and themes all your .md and .asciidoc files from the root/src/site and links them in
+
