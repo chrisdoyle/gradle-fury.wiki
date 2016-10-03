@@ -1,4 +1,4 @@
-# Remember, remember, the Site of Mavenember
+# The Site Plugin
 
 Remember the Maven site plugin? The one that used to look like [this](https://whatiscomingtomyhead.files.wordpress.com/2011/06/mavensite.png) but now looks nice like [this](https://maven.apache.org/plugins/maven-site-plugin/)?
 
