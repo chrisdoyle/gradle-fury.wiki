@@ -16,3 +16,4 @@
 9. Commit all the changes
 10. Merge from release/newversion into master
 11. Goto https://github.com/chrisdoyle/gradle-fury/releases and click on `Draft a new Release` 
+12. Copy the contents of rootDir/build/site/ into the orphan branch `gh-pages`. It's easier to have a second checkout/clone location. Then commit and push those changes to update the site.
