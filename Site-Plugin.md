@@ -136,3 +136,5 @@ This part has to be done with Maven since gradle's caches are not portable.
 
 Make a `pom.xml` and then copy and paste the maven composite dependency data in that the site generates. Then run maven
 `mvn dependency:go-offline dependency:sources dependency:resolve -Dclassifier=javadoc`
+
+It may fail for android specific libraries that are included with the SDK. Manually remove those dependencies from the pom and retry until you get everything.
