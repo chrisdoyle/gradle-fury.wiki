@@ -22,23 +22,6 @@ The Site Plugin (and sorry for stealing, I mean borrowing, err.. leveraging the 
 
 The content comes from internally generated content that is generally useful to developers (all the good old Project Information stuff that Maven's plugin does), and from the stuff you provide in the form of Markdown or Asciidoc. 
 
-## Notes of a madman
-
-If you're really bored, continue to the next section. This bit is all about what I found difficult with this task. 
-
-Task order is a challenge - figuring out in what order to scan for stuff, generate content and populate content was tricky to get right. I finally ended up with a working solution that performs the following
-
-1. Copy and record the Javadocs - this part is tricky with build variants and product flavors
-2. Copy and record the Reports - this part was super hard, but gradle is dumb
-3. Copy user content and templates - just a copy task
-4. Generate then Navigation Menu - builds the left hand side nav menu
-5. Prepare Template - prepares the template with all environment variables replaced, including the menu
-6. GenerateCannedContent - this builds all of the stuff maven usually does for you, in markdown
-7. Convert Content - converts all markdown and ascii doc stuff into html and removes the sources from the build directory, using the template.
-
-Regarding the dump part, gradle as 0 governance on build reports. As such, I had to write a lot of stupid fragile code that's plugin specific and java vs android specific, and android normal vs android with flavors/variants. The folder structures are inconsistent and there's no naming conventions for anything. I hate it.
-
-
 # Using the Site Plugin
 
 Note: as of 1.0.14 this isn't necessary. The site plugin will auto download what you need. But if you're disconnected from the internet on the first run, it won't work.
@@ -51,13 +34,12 @@ src/site
 src/site/index.md
 ```
 
-
 2 .Next you'll want to grab all the junk that's in Gradle-Fury's `src/site` folder. You really just need the `img`,`css`, and `js` folders.
 
 3. Make a `index.md`
 
 It is required! This is your splash page for your project. Make a good first impression!
-
+**Note:** if you're looking for gradle-fury's index.md page, you won't find it. Instead, we copy this readme.md to the right place and rename it.
 4. In your root `build.gradle` adding the following
 
 `apply from 'https://raw.githubusercontent.com/chrisdoyle/gradle-fury/master/gradle/site.gradle'`
@@ -102,8 +84,6 @@ Well, you have direct access to modify the template. Do whatever you want!
  - Based on Paul Speed @ filament https://sourceforge.net/p/filament/code/HEAD/tree/trunk/site/build.gradle
 
 
-**Note:** if you're looking for gradle-fury's index.md page, you won't find it. Instead, we copy this readme.md to the right place 
-and rename it.
 
 # How do we build the gradle-fury site?
 
@@ -132,4 +112,21 @@ Here's a quick list
  - Dependency report - for all the artifacts of your project, derived from the project itself
  - Project reports - for all artifacts of the project, any and all things from the build/reports folder is included and linked (see the quality plugin). Includes test reports, connectedCheck, Findbugs, PMD, etc
  - Converts and themes all your .md and .asciidoc files from the root/src/site and links them in
+
+
+## Notes of a madman
+
+If you're really bored, continue to the next section. This bit is all about what I found difficult with this task. 
+
+Task order is a challenge - figuring out in what order to scan for stuff, generate content and populate content was tricky to get right. I finally ended up with a working solution that performs the following
+
+1. Copy and record the Javadocs - this part is tricky with build variants and product flavors
+2. Copy and record the Reports - this part was super hard, but gradle is dumb
+3. Copy user content and templates - just a copy task
+4. Generate then Navigation Menu - builds the left hand side nav menu
+5. Prepare Template - prepares the template with all environment variables replaced, including the menu
+6. GenerateCannedContent - this builds all of the stuff maven usually does for you, in markdown
+7. Convert Content - converts all markdown and ascii doc stuff into html and removes the sources from the build directory, using the template.
+
+Regarding the dumb part, gradle as 0 governance on build reports. As such, I had to write a lot of stupid fragile code that's plugin specific and java vs android specific, and android normal vs android with flavors/variants. The folder structures are inconsistent and there's no naming conventions for anything. I hate it.
 
