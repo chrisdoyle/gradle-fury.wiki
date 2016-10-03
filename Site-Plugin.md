@@ -130,3 +130,9 @@ Task order is a challenge - figuring out in what order to scan for stuff, genera
 
 Regarding the dumb part, gradle as 0 governance on build reports. As such, I had to write a lot of stupid fragile code that's plugin specific and java vs android specific, and android normal vs android with flavors/variants. The folder structures are inconsistent and there's no naming conventions for anything. I hate it.
 
+# Using the Dependency Converage report to sync for offline building
+
+This part has to be done with Maven since gradle's caches are not portable. 
+
+Make a `pom.xml` and then copy and paste the maven composite dependency data in that the site generates. Then run maven
+`mvn dependency:go-offline dependency:sources dependency:resolve -Dclassifier=javadoc`
